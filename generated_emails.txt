@@ -1,0 +1,89 @@
+
+============================================================
+Generated on: 2026-03-12 10:30:29
+Subject: internship request | Recipient: registrar | Tone: formal
+============================================================
+
+Subject: Internship Request
+
+Dear Registrar,
+
+I am writing to formally request guidance and assistance in identifying and securing an internship opportunity. As a dedicated student currently pursuing my studies, I am keen to gain practical, real-world experience that complements my academic learning and contributes to my professional development.
+
+I understand the invaluable role that internships play in bridging the gap between theoretical knowledge and practical application. I am particularly interested in leveraging any resources, networks, or advisement services that your office may provide to students seeking to navigate the internship landscape. My objective is to secure a placement that aligns with my academic discipline and career aspirations, allowing me to apply my skills in a professional setting.
+
+I am prepared to furnish any requisite documentation, such as my curriculum vitae or academic transcripts, and am available to discuss my qualifications and specific interests further at your earliest convenience. I am proactive and committed to making a meaningful contribution during an internship, and I would greatly appreciate any support or direction you could offer in this crucial endeavor.
+
+Sincerely,
+
+Sonakshi
+
+
+============================================================
+Generated on: 2026-03-12 10:31:57
+Subject: leave request | Recipient: Manager | Tone: formal
+============================================================
+
+Subject: Leave Request
+
+Dear Manager,
+
+I am writing to formally request a period of leave for an upcoming vacation. My intention is to take 10 working days off, and I would appreciate the opportunity to discuss suitable dates with you at your earliest convenience. I will ensure all my critical tasks are completed and a comprehensive handover plan is in place to guarantee seamless operations during my absence. Please let me know a convenient time to discuss this further and confirm the feasibility of my request.
+
+Sincerely,
+sonakshi
+
+
+============================================================
+Generated on: 2026-03-12 10:58:42
+Subject: leave request | Recipient: Manager | Tone: formal
+============================================================
+
+Error: The API key is invalid or the request was formatted incorrectly.
+
+
+============================================================
+Generated on: 2026-03-12 11:03:45
+Subject: leave request | Recipient: Manager | Tone: formal
+============================================================
+
+Error: The API key is invalid or the request was formatted incorrectly.
+
+
+============================================================
+Generated on: 2026-03-12 11:24:07
+Subject: leave request | Recipient: Manager | Tone: formal
+============================================================
+
+Subject: Leave Request - Sonakshi
+
+Dear Manager,
+
+I am writing to formally request a leave of absence for a period of five (5) business days, commencing on [Start Date] and concluding on [End Date]. This time off is necessary to attend to personal matters. I have taken steps to ensure that my ongoing responsibilities will be managed effectively during my absence, and I will be available for urgent queries should the need arise. I would appreciate your approval of this request at your earliest convenience.
+
+Thank you for your consideration.
+
+Sincerely,
+
+Sonakshi
+
+
+============================================================
+Generated on: 2026-03-12 11:24:54
+Subject: birthday invitaion | Recipient: riya | Tone: friendly
+============================================================
+
+Subject: Birthday Invitation!
+
+Hi Riya,
+
+I hope this email finds you well! I'm so excited to be reaching out with a special invitation. My birthday is coming up on March 6th, and I'd absolutely love for you to celebrate with me! I'm planning a get-together and it truly wouldn't be the same without you there.
+
+I'm thinking of keeping it pretty relaxed and fun, just a chance to catch up and enjoy some good company. I'll be sending out more details about the exact time and location soon, but I wanted to give you a heads-up so you can hopefully mark your calendar.
+
+It would mean a lot to me if you could make it. Looking forward to hopefully seeing you there and celebrating together!
+
+Warmly,
+
+Sonakshi
+

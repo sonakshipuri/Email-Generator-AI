@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GenAI Email Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="page-wrap">
+
+    <!-- Header -->
+    <header class="site-header">
+      <h1 class="site-title">Email <em>Craft</em></h1>
+      <p class="site-subtitle">Generative AI to craft professional emails in seconds</p>
+    </header>
+
+    <!-- Form Card -->
+    <main class="card form-card">
+      <div class="card-label">Configure your email</div>
+
+      <form id="emailForm">
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="subject">Email Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Leave blank to auto-generate…" />
+          </div>
+
+          <div class="field-group">
+            <label for="recipient">Recipient Name</label>
+            <input type="text" id="recipient" name="recipient" placeholder="e.g. Dr. Sharma, Team, Sir/Ma'am" />
+          </div>
+        </div>
+
+        <div class="field-group full-width">
+          <label for="purpose">Purpose of Email <span class="required">*</span></label>
+          <textarea id="purpose" name="purpose" rows="4" placeholder="Describe what this email should accomplish."></textarea>
+        </div>
+
+        <div class="form-grid three-col">
+          <div class="field-group">
+            <label for="tone">Tone</label>
+            <div class="select-wrap">
+              <select id="tone" name="tone">
+                <option value="formal">Formal</option>
+                <option value="friendly">Friendly</option>
+                <option value="casual">Casual</option>
+                <option value="apology">Apology</option>
+                <option value="request">Request</option>
+                <option value="persuasive">Persuasive</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="length">Length</label>
+            <div class="select-wrap">
+              <select id="length" name="length">
+                <option value="short">Short</option>
+                <option value="medium" selected>Medium</option>
+                <option value="long">Long</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="sender">Your Name / Signature</label>
+            <input type="text" id="sender" name="sender" placeholder="e.g. Riya Mehta" />
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="submit" id="generateBtn" class="btn-generate">
+            <span class="btn-text">Generate Email</span>
+            <span class="btn-icon">→</span>
+          </button>
+        </div>
+
+      </form>
+    </main>
+
+    <!-- Error Banner -->
+    <div id="errorBanner" class="error-banner hidden">
+      <span class="error-icon">⚠</span>
+      <span id="errorMessage"></span>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="loading-state hidden">
+      <div class="loader-ring"></div>
+      <p>Generating your email <span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+    </div>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="results hidden">
+      <div class="results-header">
+        <h2>Generated Email</h2>
+        <p>Copy the email and use it directly</p>
+      </div>
+
+      <div class="emails-grid" id="emailsGrid">
+        <!-- Email card injected here -->
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Pre-Final Year GenAI Project</p>
+    </footer>
+
+  </div>
+
+  <script>
+    const form = document.getElementById('emailForm');
+    const btn = document.getElementById('generateBtn');
+    const loading = document.getElementById('loadingState');
+    const results = document.getElementById('resultsSection');
+    const grid = document.getElementById('emailsGrid');
+    const errorBanner = document.getElementById('errorBanner');
+    const errorMsg = document.getElementById('errorMessage');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const purpose = document.getElementById('purpose').value.trim();
+      if (!purpose) {
+        showError('Please describe the purpose of your email.');
+        return;
+      }
+
+      hideError();
+      setLoading(true);
+      results.classList.add('hidden');
+
+      const formData = new FormData(form);
+
+      try {
+        const res = await fetch('/generate', { method: 'POST', body: formData });
+        const data = await res.json();
+
+        if (!res.ok || data.error) {
+          showError(data.error || 'Something went wrong. Please try again.');
+          setLoading(false);
+          return;
+        }
+
+        renderEmail(data.email);
+        results.classList.remove('hidden');
+        results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      } catch (err) {
+        showError('Network error. Please check your connection and try again.');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    function renderEmail(email) {
+      grid.innerHTML = '';
+      const card = document.createElement('div');
+      card.className = 'email-card';
+      card.dataset.raw = email;
+
+      card.innerHTML = `
+        <div class="email-card-header">
+          <span class="option-badge">Generated Email</span>
+          <button class="copy-btn" onclick="copyEmail(this)" title="Copy email">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            Copy
+          </button>
+        </div>
+        <div class="email-body">${formatEmail(email)}</div>
+      `;
+
+      grid.appendChild(card);
+    }
+
+    function formatEmail(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\n/g, '<br>');
+    }
+
+    function copyEmail(btn) {
+      const card = document.querySelector('.email-card');
+      const text = card.dataset.raw;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy`;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    function setLoading(active) {
+      loading.classList.toggle('hidden', !active);
+      btn.disabled = active;
+      btn.querySelector('.btn-text').textContent = active ? 'Generating…' : 'Generate Email';
+    }
+
+    function showError(msg) {
+      errorMsg.textContent = msg;
+      errorBanner.classList.remove('hidden');
+    }
+
+    function hideError() {
+      errorBanner.classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>
